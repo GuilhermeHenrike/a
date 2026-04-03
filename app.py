@@ -6,6 +6,7 @@ app = Flask(__name__)
 def home():
     resultado = None
     cor = None
+
     pontos_map = {
         "V": 10,
         "E": 5,
@@ -13,13 +14,17 @@ def home():
     }
 
     if request.method == "POST":
+        respostas = []
+
         pontos = 0
 
         for i in range(1, 11):
-            resposta = request.form.get(f"q{i}")
-
-            if resposta:
-                pontos += pontos_map[resposta]
+            item = request.form.get(f"q{i}")
+            if item:
+                respostas.append(item)
+        
+        for item in respostas:
+            pontos += pontos_map[item]
 
         if pontos >= 60:
             resultado = "Subiu de Patente"
